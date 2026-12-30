@@ -20,11 +20,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel&text=0123456789&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--black:#070405;--gold:#e3bd6d;--light:#fff3d3;--text:#e6dccb;--metal:linear-gradient(180deg,#f8e3a8,#d9ac55 55%,#c0903c);--serif:Cinzel,Marcellus,"Palatino Linotype",Palatino,Georgia,serif}
+:root{color-scheme:dark;--black:#070405;--gold:#e3bd6d;--light:#fff3d3;--text:#e6dccb;--metal:linear-gradient(180deg,#f8e3a8,#d9ac55 55%,#c0903c);--brand:Cinzel,Marcellus,"Palatino Linotype",Palatino,Georgia,serif;--serif:var(--brand);--sans:Jost,system-ui,sans-serif;--lh:1.12}
+/* Each language brings its own lettering */
+:lang(ar){--serif:Amiri,"Noto Naskh Arabic",serif;--sans:Tajawal,system-ui,sans-serif;--lh:1.4}
+h1:lang(zh),footer p:lang(zh){word-break:keep-all}
+:lang(zh){--serif:"ZCOOL XiaoWei","Songti SC",serif;--sans:Jost,"PingFang SC","Noto Sans SC",system-ui,sans-serif;--lh:1.25}
+:lang(hi){--serif:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;--sans:Jost,"Noto Sans Devanagari",system-ui,sans-serif;--lh:1.35}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--black);color:var(--text);font:18px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--black);color:var(--text);font:18px/1.6 var(--sans);overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--light);line-height:1.12;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--light);line-height:var(--lh);text-wrap:balance}
 a{color:var(--light)}
 :focus-visible{outline:2px solid var(--light);outline-offset:4px}
 .wrap{max-width:1240px;margin:auto;padding-inline:24px}
@@ -32,15 +37,24 @@ a{color:var(--light)}
 .hp{position:absolute;left:-9999px}
 
 /* Stage: the throne photo with the headline above it */
-.stage{position:relative;overflow:hidden}
-.photo{position:absolute;top:var(--top);left:50%;width:max(100%,390px);max-width:620px;height:auto;aspect-ratio:3/4;object-fit:cover;transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 24%,#000 78%,transparent 98%);mask:linear-gradient(transparent,#000 24%,#000 78%,transparent 98%)}
-.stage{--w:min(max(100vw,390px),620px);--top:calc(218px - var(--w)*.13)}
-.stage .wrap{position:relative;text-align:center;padding-block:20px 48px}
-.brand{font:400 24px/1.3 var(--serif);color:var(--light)}
-.soon{margin-top:8px;font:500 19px/1.4 Jost,sans-serif;color:var(--gold)}
+.stage{position:relative;overflow:hidden;isolation:isolate}
+.photo{position:absolute;z-index:-1;top:calc(6px - var(--w)*1.15);left:50%;width:var(--w);height:auto;aspect-ratio:3/4;object-fit:cover;transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 24%,#000 78%,transparent 98%);mask:linear-gradient(transparent,#000 24%,#000 78%,transparent 98%)}
+.stage{--w:min(max(100vw,390px),620px)}
+.stage .wrap{text-align:center;padding-block:12px 48px}
+/* Language buttons: three on the left, three on the right */
+.langs{display:flex;gap:4px;margin-inline:-14px;margin-bottom:10px}
+.langs button{position:relative;flex:0 1 54px;min-height:32px;padding:0 2px;background:#0b0606b3;border:1px solid #6e5529;border-radius:4px;color:var(--text);font:400 clamp(11px,3.35vw,13px)/1.2 Jost,Tajawal,system-ui,sans-serif;white-space:nowrap}
+.langs button::after{content:"";position:absolute;inset:-7px -2px}
+.langs button:nth-child(4){margin-left:auto}
+.langs button:hover{filter:none;border-color:var(--gold)}
+.langs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.mean{font:400 15px/1.35 var(--sans);color:var(--text)}
+.mean:empty{display:none}
+.brand{font:400 24px/1.3 var(--brand);color:var(--light)}
+.soon{margin-top:8px;font:500 19px/1.4 var(--sans);color:var(--gold)}
 h1{font-size:clamp(33px,9.4vw,52px);margin-top:8px}
-h1 span{display:block;font:400 19px/1.4 Jost,sans-serif;color:var(--text);margin-top:10px}
-.join{max-width:460px;margin:calc(var(--w)*1.02) auto 0}
+h1 span{display:block;font:400 19px/1.4 var(--sans);color:var(--text);margin-top:10px}
+.join{position:relative;max-width:460px;margin:calc(var(--w)*1.02) auto 0}
 form{display:grid;gap:12px}
 label{color:var(--light);font-weight:500;text-wrap:balance}
 input,button{font:inherit;min-height:58px;border-radius:6px;width:100%}
@@ -52,6 +66,7 @@ button:hover{filter:brightness(1.07)}button:disabled{opacity:.6;cursor:default}
 .fine{font-size:16px}
 
 footer{border-top:1px solid #4a2f1c;font-size:16px}
+footer p{text-wrap:balance}
 footer .wrap{padding-block:28px 40px;display:grid;gap:10px;text-align:center}
 
 @media(min-width:621px) and (max-width:899px){
@@ -59,44 +74,57 @@ footer .wrap{padding-block:28px 40px;display:grid;gap:10px;text-align:center}
 }
 @media(min-width:900px){
  .photo{top:0;left:0;width:100%;max-width:none;height:100%;aspect-ratio:auto;transform:none;object-position:78% 50%;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
- .stage .wrap{text-align:left;min-height:min(100vh,900px);display:grid;grid-template-rows:auto 1fr auto auto 1fr;padding-block:38px 40px}
+ .stage .wrap{text-align:start;min-height:min(100vh,900px);display:grid;grid-template-rows:auto auto auto 1fr auto auto 1fr;padding-block:18px 40px}
+ .stage .wrap>.langs{grid-row:1;max-width:none;gap:8px;margin:0 0 14px}
+ .brand{grid-row:2}.mean{grid-row:3;font-size:18px}.soon{grid-row:4}h1{grid-row:5}.join{grid-row:6}
+ .langs button{flex-basis:78px;min-height:36px;font-size:15px}
+ [dir=rtl] .photo{transform:scaleX(-1)}
  .stage .wrap>*{max-width:min(50vw,620px)}
  .brand{font-size:28px}
  .soon{align-self:end;font-size:22px}
  h1{font-size:clamp(46px,4.9vw,68px)}
  h1 span{font-size:24px;margin-top:16px}
- .join{margin:30px 0 0;width:460px}
- footer .wrap{text-align:left}
+ .join{position:static;margin:30px 0 0;width:460px}
+ footer .wrap{text-align:start}
 }
 </style>
 </head>
 <body>
 <main>
 <section class="stage">
-<picture><source media="(min-width:900px)" srcset="throne-wide.jpg"><img class="photo" src="throne.jpg" width="1080" height="1440" alt="A golden throne with red velvet, empty except for a crown on the seat" fetchpriority="high"></picture>
 <div class="wrap">
+  <nav class="langs" id="langs" dir="ltr" aria-label="Language">
+    <button type="button" lang="en" aria-pressed="true">English</button>
+    <button type="button" lang="zh">中文</button>
+    <button type="button" lang="fr">Français</button>
+    <button type="button" lang="ar">العربية</button>
+    <button type="button" lang="es">Español</button>
+    <button type="button" lang="hi">हिन्दी</button>
+  </nav>
   <p class="brand">Rich 100</p>
-  <p class="soon">Coming soon</p>
-  <h1>See who’s the richest on mobile. <span>Only 100 will sit here.</span></h1>
+  <p class="mean" data-t="mean"></p>
+  <p class="soon" data-t="soon">Coming soon</p>
+  <h1 data-t="head">See who’s the richest on mobile. <span>Only 100 will sit here.</span></h1>
 
   <div class="join" id="join">
+    <picture><source media="(min-width:900px)" srcset="throne-wide.jpg"><img class="photo" src="throne.jpg" width="1080" height="1440" alt="A golden throne with red velvet, empty except for a crown on the seat" fetchpriority="high"></picture>
     <form id="form" novalidate>
-      <label for="email">The throne is empty.<br>Enter your email to get notified.</label>
-      <input id="email" type="email" autocomplete="email" inputmode="email" maxlength="100" placeholder="you@example.com" aria-describedby="msg">
+      <label for="email" data-t="label">The throne is empty.<br>Enter your email to get notified.</label>
+      <input id="email" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="100" placeholder="you@example.com" aria-describedby="msg">
       <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button id="send">Notify me</button>
+      <button id="send" data-t="send">Notify me</button>
     </form>
     <p class="msg" id="msg" role="status"></p>
-    <p class="fine">We only use your email to tell you about the Rich 100 launch.</p>
+    <p class="fine" data-t="fine">We only use your email to tell you about the Rich 100 launch.</p>
   </div>
 </div></section>
 
 </main>
 
 <footer><div class="wrap">
-  <p>Contact: <a href="mailto:montecarlo.news24@gmail.com">montecarlo.news24@gmail.com</a></p>
-  <p>Want your email removed? Message <a href="https://www.tiktok.com/@rich100official">@rich100official on TikTok</a>.</p>
-  <p><a href="https://www.instagram.com/rich100official">@rich100official on Instagram</a>.</p>
+  <p><span data-t="contact">Contact:</span> <a href="mailto:montecarlo.news24@gmail.com">montecarlo.news24@gmail.com</a></p>
+  <p data-t="remove">Want your email removed? Message <a href="https://www.tiktok.com/@rich100official">@rich100official on TikTok</a>.</p>
+  <p data-t="insta"><a href="https://www.instagram.com/rich100official">@rich100official on Instagram</a>.</p>
 </div></footer>
 
 <script>
@@ -108,6 +136,141 @@ const ready = FIREBASE.projectId && FIREBASE.apiKey;
 const docs = `projects/${FIREBASE.projectId}/databases/(default)/documents`;
 const api = `https://firestore.googleapis.com/v1/${docs}`;
 const key = `?key=${encodeURIComponent(FIREBASE.apiKey)}`;
+
+// The page in six languages. It opens in the phone's language, or in English.
+const tiktok = t => `<a href="https://www.tiktok.com/@rich100official">${t}</a>`;
+const insta = t => `<a href="https://www.instagram.com/rich100official">${t}</a>`;
+const me = `<bdi dir="ltr">@rich100official</bdi>`;
+const T = {
+  en: {
+    mean: "",
+    soon: "Coming soon",
+    head: "See who’s the richest on mobile. <span>Only 100 will sit here.</span>",
+    label: "The throne is empty.<br>Enter your email to get notified.",
+    send: "Notify me",
+    fine: "We only use your email to tell you about the Rich 100 launch.",
+    contact: "Contact:",
+    remove: `Want your email removed? Message ${tiktok(`${me} on TikTok`)}.`,
+    insta: `${insta(`${me} on Instagram`)}.`,
+    bad: "Check your email address. It should look like you@example.com.",
+    closed: "Sign-up isn't open yet. Please come back soon.",
+    adding: "Adding you…",
+    ok: "You're on the list. We'll email you when the throne opens.",
+    refused: "We couldn't add this email. It may already be on the list.",
+    failed: "That didn't go through. Check your connection and try again."
+  },
+  zh: {
+    mean: "百大富豪",
+    soon: "即将推出",
+    head: "看看谁是<wbr>手机上的首富。 <span>只有 100 人能在此落座。</span>",
+    label: "王座尚空。<br>留下邮箱，我们会通知您。",
+    send: "通知我",
+    fine: "您的邮箱仅用于通知 Rich 100 上线。",
+    contact: "联系我们：",
+    remove: `想删除您的邮箱？请私信 ${tiktok(`TikTok ${me}`)}。`,
+    insta: `${insta(`Instagram ${me}`)}`,
+    bad: "请检查邮箱地址，格式应为 you@example.com。",
+    closed: "登记尚未开放，请稍后再来。",
+    adding: "正在登记…",
+    ok: "登记成功。王座开启时，我们会发邮件通知您。",
+    refused: "无法登记此邮箱，它可能已在名单中。",
+    failed: "登记未成功。请检查网络后重试。"
+  },
+  ar: {
+    mean: "الأثرياء المئة",
+    soon: "قريباً",
+    head: "اكتشف من الأغنى على الهاتف. <span>مئة فقط سيجلسون هنا.</span>",
+    label: "العرش خالٍ.<br>أدخل بريدك الإلكتروني ليصلك الخبر.",
+    send: "أعلمني",
+    fine: "نستخدم بريدك فقط لإبلاغك بإطلاق <bdi>Rich 100</bdi>.",
+    contact: "للتواصل:",
+    remove: `هل تريد حذف بريدك؟ راسل ${tiktok(`${me} على TikTok`)}.`,
+    insta: `${insta(`${me} على Instagram`)}.`,
+    bad: "تحقّق من بريدك الإلكتروني. يجب أن يكون بهذا الشكل: \u2066you@example.com\u2069",
+    closed: "التسجيل لم يُفتح بعد. عُد إلينا قريباً.",
+    adding: "جارٍ التسجيل…",
+    ok: "أصبحت على القائمة. سنراسلك عندما يُفتح العرش.",
+    refused: "تعذّر تسجيل هذا البريد. قد يكون مسجّلاً من قبل.",
+    failed: "لم يكتمل التسجيل. تحقّق من اتصالك وحاول مرة أخرى."
+  },
+  fr: {
+    mean: "Les cent fortunés",
+    soon: "Bientôt",
+    head: "Découvrez qui est le plus riche sur mobile. <span>Ils ne seront que 100 à siéger ici.</span>",
+    label: "Le trône est vide.<br>Laissez votre e-mail, nous vous préviendrons.",
+    send: "Prévenez-moi",
+    fine: "Votre e-mail sert uniquement à vous annoncer le lancement de Rich&nbsp;100.",
+    contact: "Contact\u00a0:",
+    remove: `Souhaitez-vous supprimer votre e-mail\u00a0? Écrivez à ${tiktok(`${me} sur TikTok`)}.`,
+    insta: `${insta(`${me} sur Instagram`)}.`,
+    bad: "Vérifiez votre adresse e-mail. Elle doit ressembler à you@example.com.",
+    closed: "Les inscriptions ne sont pas encore ouvertes. Revenez bientôt.",
+    adding: "Inscription en cours…",
+    ok: "Vous êtes sur la liste. Nous vous écrirons à l’ouverture du trône.",
+    refused: "Impossible d’ajouter cet e-mail. Il est peut-être déjà sur la liste.",
+    failed: "L’inscription n’a pas abouti. Vérifiez votre connexion et réessayez."
+  },
+  es: {
+    mean: "Los cien ricos",
+    soon: "Muy pronto",
+    head: "Descubra quién es la persona más rica en el móvil. <span>Solo 100 se sentarán aquí.</span>",
+    label: "El trono está vacío.<br>Deje su correo y le avisaremos.",
+    send: "Avíseme",
+    fine: "Solo usamos su correo para avisarle del lanzamiento de Rich&nbsp;100.",
+    contact: "Contacto:",
+    remove: `¿Desea eliminar su correo? Escriba a ${tiktok(`${me} en TikTok`)}.`,
+    insta: `${insta(`${me} en Instagram`)}.`,
+    bad: "Revise su correo. Debe tener este formato: you@example.com.",
+    closed: "El registro aún no está abierto. Vuelva pronto.",
+    adding: "Registrando…",
+    ok: "Ya está en la lista. Le escribiremos cuando se abra el trono.",
+    refused: "No pudimos añadir este correo. Puede que ya esté en la lista.",
+    failed: "No se completó el registro. Revise su conexión e inténtelo de nuevo."
+  },
+  hi: {
+    mean: "सौ धनवान",
+    soon: "जल्द आ रहा है",
+    head: "देखिए, मोबाइल पर सबसे अमीर कौन है। <span>यहाँ केवल 100 लोग बैठेंगे।</span>",
+    label: "सिंहासन ख़ाली है।<br>अपना ईमेल दें, हम आपको सूचित करेंगे।",
+    send: "मुझे सूचित करें",
+    fine: "आपका ईमेल केवल Rich 100 के लॉन्च की सूचना देने के लिए है।",
+    contact: "संपर्क:",
+    remove: `क्या आप अपना ईमेल हटवाना चाहते हैं? ${tiktok(`TikTok पर ${me}`)} को संदेश भेजें।`,
+    insta: `${insta(`Instagram पर ${me}`)}`,
+    bad: "अपना ईमेल पता जाँचें। यह you@example.com जैसा होना चाहिए।",
+    closed: "पंजीकरण अभी शुरू नहीं हुआ है। कृपया जल्द फिर आएँ।",
+    adding: "आपका ईमेल जोड़ा जा रहा है…",
+    ok: "आप सूची में हैं। सिंहासन खुलते ही हम आपको ईमेल करेंगे।",
+    refused: "यह ईमेल जोड़ा नहीं जा सका। शायद यह पहले से सूची में है।",
+    failed: "यह पूरा नहीं हुआ। अपना इंटरनेट जाँचें और फिर कोशिश करें।"
+  }
+};
+const FONTS = { ar: "Amiri&family=Tajawal:wght@400;500", zh: "ZCOOL+XiaoWei", hi: "Tiro+Devanagari+Hindi" };
+let lang = "en", said = "";
+
+function setLanguage(to) {
+  lang = to;
+  if (FONTS[to]) {
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `https://fonts.googleapis.com/css2?family=${FONTS[to]}&display=swap` }));
+    delete FONTS[to];
+  }
+  document.documentElement.lang = to === "zh" ? "zh-Hans" : to;
+  document.documentElement.dir = to === "ar" ? "rtl" : "ltr";
+  document.title = `Rich 100: ${T[to].soon}`;
+  document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = T[to][el.dataset.t]);
+  if (said) $("msg").textContent = T[to][said];
+  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.lang === to));
+}
+$("langs").addEventListener("click", e => {
+  const to = e.target.lang;
+  if (!T[to]) return;
+  setLanguage(to);
+  try { localStorage.setItem("lang", to); } catch {}
+});
+let saved;
+try { saved = localStorage.getItem("lang"); } catch {}
+const first = [saved, ...(navigator.languages || [navigator.language])].map(l => (l || "").slice(0, 2).toLowerCase()).find(l => T[l]);
+if (first && first !== "en") setLanguage(first);
 
 async function addEmail(email) {
   const body = JSON.stringify({ writes: [
@@ -131,21 +294,21 @@ async function addEmail(email) {
 
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
-  const email = $("email").value.trim().toLowerCase(), say = t => $("msg").textContent = t;
+  const email = $("email").value.trim().toLowerCase(), say = k => $("msg").textContent = T[lang][said = k];
   if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(email)) {
-    say("Check your email address. It should look like you@example.com.");
+    say("bad");
     return $("email").focus();
   }
   if ($("website").value) return;
-  if (!ready) return say("Sign-up isn't open yet. Please come back soon.");
+  if (!ready) return say("closed");
   $("send").disabled = true;
-  say("Adding you…");
+  say("adding");
   try {
     if (await addEmail(email) === "ok") {
       $("form").hidden = true;
-      say("You're on the list. We'll email you when the throne opens.");
-    } else say("We couldn't add this email. It may already be on the list.");
-  } catch { say("That didn't go through. Check your connection and try again."); }
+      say("ok");
+    } else say("refused");
+  } catch { say("failed"); }
   $("send").disabled = false;
 });
 
